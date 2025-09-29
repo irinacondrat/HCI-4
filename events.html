@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solent Alumni | Events & Mentoring</title>
+
+  <!-- Load from project root so Vercel always finds them -->
+  <link rel="preload" href="/style.css?v=6" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/style.css?v=6"></noscript>
+  <script defer src="/script.js?v=6"></script>
+</head>
+<body>
+  <a href="#main" class="skiplink">Skip to content</a>
+  <header>
+    <div class="logo" aria-hidden="true">S</div>
+    <h1>Events &amp; Mentoring</h1>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Filters -->
+    <form class="filterbar card" aria-label="Event filters" onsubmit="event.preventDefault()">
+      <div class="input">
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="all">All</option>
+          <option value="networking">Networking</option>
+          <option value="talk">Career Talk</option>
+          <option value="mentoring">Mentoring</option>
+        </select>
+      </div>
+      <div class="input">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="all">Any</option>
+          <option value="online">Online</option>
+          <option value="campus">On campus</option>
+        </select>
+      </div>
+      <div class="input">
+        <label for="date">Date</label>
+        <input id="date" type="date" />
+      </div>
+      <button class="btn" type="button" onclick="alert('Filters applied (prototype)')">Apply</button>
+    </form>
+
+    <!-- Events list -->
+    <section class="cards" aria-label="Events list">
+      <article class="card">
+        <h3 class="title">
+          <span class="icon blue" aria-hidden="true">🗓️</span>
+          Alumni Networking Evening
+        </h3>
+        <p>
+          <span class="badge">Networking</span>
+          · <strong>Mode:</strong> On campus · 24 Oct
+        </p>
+        <button class="btn" type="button" onclick="alert('Registered! (prototype)')">Register</button>
+      </article>
+
+      <article class="card">
+        <h3 class="title">
+          <span class="icon green" aria-hidden="true">🤝</span>
+          Mentoring: Become a Mentor
+        </h3>
+        <p>
+          <span class="badge">Mentoring</span>
+          · <strong>Mode:</strong> Online · Rolling
+        </p>
+        <button class="btn" type="button" onclick="alert('Applied! (prototype)')">Apply</button>
+      </article>
+
+      <article class="card">
+        <h3 class="title">
+          <span class="icon gray" aria-hidden="true">🎤</span>
+          Career Talk: UX in the Wild
+        </h3>
+        <p>
+          <span class="badge">Career Talk</span>
+          · <strong>Mode:</strong> Online · 12 Nov
+        </p>
+        <button class="btn" type="button" onclick="alert('Registered! (prototype)')">Register</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>© Prototype for QHO542</footer>
+</body>
+</html>

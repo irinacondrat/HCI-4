@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UX Testing – Participant Feedback</title>
+
+  <link rel="preload" href="/style.css?v=7" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/style.css?v=7"></noscript>
+  <script defer src="/script.js?v=7"></script>
+</head>
+<body>
+  <a href="#main" class="skiplink">Skip to content</a>
+  <header>
+    <div class="logo" aria-hidden="true">S</div>
+    <h1>UX Testing – Participant Feedback</h1>
+  </header>
+
+  <main id="main" class="container">
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle">Add a feedback entry</h2>
+      <form id="uxForm" onsubmit="saveFeedback(event)">
+        <div class="grid grid-3">
+          <div class="input">
+            <label for="pId">Participant ID</label>
+            <input id="pId" required placeholder="e.g., P1">
+          </div>
+
+          <div class="input">
+            <label for="task">Task</label>
+            <select id="task">
+              <option>Login</option>
+              <option>Update details (wizard)</option>
+              <option>Register for an event</option>
+            </select>
+          </div>
+
+          <div class="input">
+            <label for="success">Task success</label>
+            <select id="success">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <div class="input">
+            <label for="time">Time on task (seconds)</label>
+            <input id="time" type="number" min="0" step="1" required>
+          </div>
+
+          <div class="input">
+            <label for="errors">Errors (count)</label>
+            <input id="errors" type="number" min="0" step="1" required>
+          </div>
+
+          <div class="input">
+            <label for="ease">Ease of use (1–5)</label>
+            <input id="ease" type="number" min="1" max="5" step="1" required>
+          </div>
+
+          <div class="input">
+            <label for="sat">Satisfaction (1–5)</label>
+            <input id="sat" type="number" min="1" max="5" step="1" required>
+          </div>
+
+          <div class="input">
+            <label for="acc">Accessibility (1–5)</label>
+            <input id="acc" type="number" min="1" max="5" step="1" required>
+          </div>
+        </div>
+
+        <div class="input">
+          <label for="notes">Notes / Comments</label>
+          <textarea id="notes" rows="3" placeholder="Observations or quotes…"></textarea>
+        </div>
+
+        <div style="display:flex; gap:.5rem;">
+          <button class="btn" type="submit">Save entry</button>
+          <button class="btn secondary" type="button" onclick="resetUxForm()">Clear form</button>
+          <button class="btn secondary" type="button" onclick="loadMockData()">Load mock data</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="tableTitle" style="margin-top:1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="tableTitle">Results</h2>
+        <div style="display:flex;gap:.5rem;">
+          <button class="btn" type="button" onclick="exportCSV()">Export CSV</button>
+          <button class="btn secondary" type="button" onclick="clearFeedback()">Clear all</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="uxTable" aria-describedby="tableHelp">
+          <thead>
+            <tr>
+              <th>Participant</th><th>Task</th><th>Success</th><th>Time (s)</th>
+              <th>Errors</th><th>Ease</th><th>Sat.</th><th>Access.</th><th>Notes</th>
+            </tr>
+          </thead>
+          <tbody><!-- filled by JS --></tbody>
+        </table>
+        <p id="tableHelp" class="subtle">Data is stored locally in your browser (localStorage) – no personal data leaves your device.</p>
+      </div>
+    </section>
+
+    <p style="margin-top:1rem;"><a href="dashboard.html">← Back to dashboard</a></p>
+  </main>
+
+  <footer>© Prototype for QHO542</footer>
+</body>
+</html>
